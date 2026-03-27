@@ -1,0 +1,72 @@
+{
+  "immediate_receipt": {
+    "method": "POST",
+    "path": "/v1/seal",
+    "response": {
+      "status_code": 200,
+      "json_data": {
+        "batch_id": "20260327-140000",
+        "reason_code": "pushed",
+        "receipt": {
+          "version": "SIP-v1",
+          "seal_id": "20260327-140000-123",
+          "hashes": {
+            "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "final": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "ledger": {
+            "path": "ledger/2026/03/27.jsonl",
+            "commit_sha": "abc123",
+            "batch_id": "20260327-140000"
+          },
+          "signature": {
+            "alg": "openpgp-detached",
+            "sig": "BASE64SIG"
+          }
+        }
+      }
+    }
+  },
+  "accepted_then_pushed": {
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/v1/seal",
+        "response": {
+          "status_code": 202,
+          "json_data": {
+            "batch_id": "20260327-140100",
+            "status_url": "/v1/status/20260327-140100",
+            "reason_code": "processing"
+          }
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/v1/status/20260327-140100",
+        "response": {
+          "status_code": 200,
+          "json_data": {
+            "batch_id": "20260327-140100",
+            "status": "queued",
+            "reason_code": "queued"
+          }
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/v1/status/20260327-140100",
+        "response": {
+          "status_code": 200,
+          "json_data": {
+            "batch_id": "20260327-140100",
+            "status": "pushed",
+            "reason_code": "pushed",
+            "commit_sha": "def456"
+          }
+        }
+      }
+    ]
+  }
+}
+
